@@ -4,6 +4,8 @@
     "editorMode": "vim",
     "tui": "fullscreen",
     "remoteControlAtStartup": true,
+    "agentPushNotifEnabled": true,
+    "cleanupPeriodDays": 400,
     "permissions": {
         "allow": [
             "Bash(git status:*)",
