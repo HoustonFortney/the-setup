@@ -1,11 +1,25 @@
 ---
-- name: Download neovim release tarball
+- name: Check installed neovim version
+  ansible.builtin.command: /opt/nvim-linux-{{ ansible_architecture }}/bin/nvim --version
+  register: setup_neovim_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Install pinned neovim release
   become: true
-  ansible.builtin.unarchive:
-    src: "https://github.com/neovim/neovim/releases/download/v{{ setup_neovim_version }}/nvim-linux-{{ ansible_architecture }}.tar.gz"
-    dest: /opt
-    remote_src: true
-    creates: /opt/nvim-linux-{{ ansible_architecture }}
+  when: ("NVIM v" ~ setup_neovim_version) not in setup_neovim_installed.stdout_lines | default([])
+  block:
+    - name: Remove previous neovim release
+      ansible.builtin.file:
+        path: /opt/nvim-linux-{{ ansible_architecture }}
+        state: absent
+
+    - name: Download neovim release tarball
+      ansible.builtin.unarchive:
+        src: "https://github.com/neovim/neovim/releases/download/v{{ setup_neovim_version }}/nvim-linux-{{ ansible_architecture }}.tar.gz"
+        dest: /opt
+        remote_src: true
 
 - name: Symlink nvim binary
   become: true

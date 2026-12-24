@@ -46,8 +46,16 @@
     - { name: fixup, value: "commit --fixup" }
     - { name: pushf, value: "push --force-with-lease" }
 
+- name: Check installed lazygit version
+  ansible.builtin.command: /usr/local/bin/lazygit --version
+  register: configure_git_lazygit_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
 - name: Install lazygit
   become: true
+  when: ("version=" ~ configure_git_lazygit_version ~ ",") not in configure_git_lazygit_installed.stdout | default("")
   vars:
     lazygit_archive: "lazygit_{{ configure_git_lazygit_version }}_linux_{{ ansible_architecture }}.tar.gz"
   ansible.builtin.unarchive:
@@ -56,7 +64,6 @@
     remote_src: true
     include:
       - lazygit
-    creates: /usr/local/bin/lazygit
     mode: "0755"
 
 - name: Create lazygit config directory

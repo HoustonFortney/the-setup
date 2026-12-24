@@ -45,8 +45,16 @@
     line: "source ~/.bash_clipboard"
     state: present
 
+- name: Check installed s5cmd version
+  ansible.builtin.command: /usr/local/bin/s5cmd version
+  register: install_utils_s5cmd_installed
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
 - name: Install s5cmd
   become: true
+  when: ("v" ~ install_utils_s5cmd_version ~ "-") not in install_utils_s5cmd_installed.stdout | default("")
   vars:
     s5cmd_arch: "{{ {'x86_64': '64bit', 'aarch64': 'arm64'}[ansible_architecture] }}"
     s5cmd_archive: "s5cmd_{{ install_utils_s5cmd_version }}_Linux-{{ s5cmd_arch }}.tar.gz"
@@ -56,5 +64,4 @@
     remote_src: true
     include:
       - s5cmd
-    creates: /usr/local/bin/s5cmd
     mode: "0755"

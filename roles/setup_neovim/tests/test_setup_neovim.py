@@ -1,9 +1,21 @@
 import pytest
+import yaml
+
+
+def load_role_defaults():
+    with open("../../roles/setup_neovim/defaults/main.yaml", "r") as f:
+        return yaml.safe_load(f)
 
 
 def test_neovim_is_installed(host):
     result = host.run("nvim --version")
     assert result.rc == 0, "Neovim should be installed and executable"
+
+
+def test_neovim_is_pinned_version(host):
+    version = load_role_defaults()["setup_neovim_version"]
+    result = host.run("nvim --version")
+    assert result.stdout.splitlines()[0] == f"NVIM v{version}"
 
 
 def test_config_dir_is_populated(host):
