@@ -1,3 +1,11 @@
+import yaml
+
+
+def load_role_defaults():
+    with open("../../roles/configure_git/defaults/main.yaml", "r") as f:
+        return yaml.safe_load(f)
+
+
 def test_git_config_spot_check(host):
     user = host.user()
     git_config_file = host.file(f"{user.home}/.gitconfig")
@@ -8,6 +16,12 @@ def test_git_config_spot_check(host):
 def test_lazygit_is_installed(host):
     result = host.run("lazygit --version")
     assert result.rc == 0, "lazygit should be installed and executable"
+
+
+def test_lazygit_is_pinned_version(host):
+    version = load_role_defaults()["configure_git_lazygit_version"]
+    result = host.run("/usr/local/bin/lazygit --version")
+    assert f"version={version}," in result.stdout
 
 
 def test_lazygit_config_uses_delta(host):

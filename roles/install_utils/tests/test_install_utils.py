@@ -39,3 +39,9 @@ def test_clipboard_functions_are_loaded(host, function_name):
 def test_s5cmd_is_installed(host):
     result = host.run("s5cmd version")
     assert result.rc == 0, "s5cmd should be installed and executable"
+
+
+def test_s5cmd_is_pinned_version(host):
+    version = load_role_defaults()["install_utils_s5cmd_version"]
+    result = host.run("s5cmd version")
+    assert result.stdout.startswith(f"v{version}-")
