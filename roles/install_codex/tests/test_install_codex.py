@@ -56,7 +56,7 @@ def test_codex_accepts_configuration(host):
         ("git diff --stat", "allow"),
         ("rg --files", "allow"),
         ("ruff check .", "allow"),
-        ("git commit -m example", "prompt"),
+        ("git commit -m example", None),
         ("git push origin main", "prompt"),
     ],
 )
@@ -66,4 +66,4 @@ def test_codex_command_rules(host, command, decision):
         "~/.local/bin/codex execpolicy check --rules ~/.codex/rules/the-setup.rules -- " + command,
     )
     assert result.rc == 0, result.stderr
-    assert json.loads(result.stdout)["decision"] == decision
+    assert json.loads(result.stdout).get("decision") == decision

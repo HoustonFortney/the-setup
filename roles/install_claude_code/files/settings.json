@@ -4,7 +4,10 @@
     "editorMode": "vim",
     "tui": "fullscreen",
     "remoteControlAtStartup": true,
+    "agentPushNotifEnabled": true,
+    "cleanupPeriodDays": 400,
     "permissions": {
+        "defaultMode": "auto",
         "allow": [
             "Bash(git status:*)",
             "Bash(git diff:*)",
@@ -28,7 +31,6 @@
         ],
         "deny": [],
         "ask": [
-            "Bash(git commit:*)",
             "Bash(git push:*)",
             "Bash(kubectl:*)",
             "Bash(terraform:*)",

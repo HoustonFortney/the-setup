@@ -16,9 +16,9 @@ prefix_rule(
 )
 
 prefix_rule(
-    pattern = ["git", ["commit", "push"]],
+    pattern = ["git", "push"],
     decision = "prompt",
-    justification = "Only commit or push when explicitly requested.",
-    match = ["git commit -m example", "git push origin main"],
-    not_match = ["git status", "git diff"],
+    justification = "Only push when explicitly requested.",
+    match = ["git push origin main"],
+    not_match = ["git status", "git diff", "git commit -m example"],
 )
